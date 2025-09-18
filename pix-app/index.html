@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de QR Code para Pix</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Gerador de QR Code para Pix</h1>
+        <form id="pixForm">
+            <label for="keyType">Tipo de Chave:</label>
+            <select id="keyType">
+                <option value="CPF">CPF</option>
+                <option value="CNPJ">CNPJ</option>
+                <option value="PHONE">Telefone</option>
+                <option value="EMAIL">E-mail</option>
+                <option value="RANDOM">Aleatória</option>
+            </select>
+
+            <label for="pixKey">Chave Pix:</label>
+            <input type="text" id="pixKey" required placeholder="Digite a chave">
+
+            <label for="merchantName">Nome do Receptor:</label>
+            <input type="text" id="merchantName" value="Nome do Receptor" required>
+
+            <label for="merchantCity">Cidade:</label>
+            <input type="text" id="merchantCity" value="São Paulo" required>
+
+            <label for="amount">Valor (R$):</label>
+            <input type="number" id="amount" step="0.01" min="0" placeholder="0.00">
+
+            <label for="description">Descrição:</label>
+            <input type="text" id="description" placeholder="Opcional">
+
+            <button type="submit">Gerar QR Code</button>
+        </form>
+        <div id="qrContainer"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
